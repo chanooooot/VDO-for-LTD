@@ -106,6 +106,8 @@ To install for other agents, set `VDO_AGENTS`, for example `VDO_AGENTS="codex cu
 
 ## Using it
 
+The bundle uses free local tools. If a feature asks for HyperFrames Pro or credits, the agent switches to a free local option or explains what it can finish for free.
+
 For a free Thai voice sample on your Mac, ask: **“ช่วยทำเสียงพากย์ไทยอ่านว่า ‘สวัสดีค่ะ วันนี้เรามาดูดวงกัน’ แล้วส่งไฟล์ WAV ให้ฟัง”**. The agent sets up PyThaiTTS on first use, generates the MakHam Paradee voice locally and saves the WAV in your project. You can also ask it to add the voice to a video.
 
 Just describe the video you want. The agent asks whether you'd like it to interview you about the details first. Pick "yes" if you're not sure exactly what you want.

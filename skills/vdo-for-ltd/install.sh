@@ -191,7 +191,7 @@ for old in remotion-best-practices remotion-captions remotion-create remotion-do
 done
 
 # 2. HyperFrames core skills (HTML -> MP4, Apache-2.0)
-HF_SKILLS=(hyperframes hyperframes-cli hyperframes-registry media-use reverse-any-video style-sampling)
+HF_SKILLS=(hyperframes hyperframes-cli hyperframes-registry reverse-any-video style-sampling)
 step "hyperframes" npx -y skills add heygen-com/hyperframes --skill "${HF_SKILLS[@]}" -g -a "${AGENTS[@]}" -y
 npx -y hyperframes telemetry disable >/dev/null 2>&1 || true
 

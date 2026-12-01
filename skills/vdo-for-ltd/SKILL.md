@@ -19,6 +19,8 @@ Works in Codex and Claude Code. Installs these skill sets globally for both agen
 
 ## Steps
 
+Use free dependencies during setup and updates. If a tool asks for payment or an upgrade, use a free dependency or explain what part of setup is blocked.
+
 1. Tell the user, in plain friendly words, what will be installed (the table above), and that the installer may also set up FFmpeg, Node.js 22 and a newer Python if they are missing, turns off usage tracking, and removes old Remotion skills. No password is needed: without Homebrew it uses pixi, installed into `~/.pixi`. It adds a few PATH lines to `~/.zprofile` and `~/.zshrc`. Ask them to confirm and wait for the answer.
 2. Check `node --version`. If Node is missing, tell them to install it from https://nodejs.org and stop.
 3. Run `install.sh` from the same folder as this SKILL.md:

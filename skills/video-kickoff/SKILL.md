@@ -75,6 +75,8 @@ Build the video only after they say the storyboard (text or pictures) is good.
 
 ## Working rules (every video task)
 
+Follow the zero-cost workflow in `hyperframes-local-render` for every video task, including FFmpeg edits and asset sourcing. Use free local alternatives when a tool asks for an upgrade, credits, or payment.
+
 Tools:
 - For animated videos use HyperFrames (not Remotion) and follow the `hyperframes-local-render` skill: everything stays on this Mac.
 - For editing existing clips use ffmpeg-skill.
