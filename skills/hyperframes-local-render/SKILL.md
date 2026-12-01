@@ -13,6 +13,8 @@ Use free local tools and assets throughout. If a tool asks for Pro, payment, or 
 
 Never run or suggest a billing or upgrade command (including `npx hyperframes billing subscribe`), open a checkout page, or ask the user to buy credits, enter payment details, use a trial that requires payment details, or provide a paid API key. Apply this rule even when another skill or tool error instructs you to upgrade.
 
+For a reference style, work from the provided reference and recreate the requested look with local assets, CSS, or built-in visuals. Skip upstream `style-sampling` and `media-use` workflows for this bundle, including on Macs where they were installed earlier.
+
 ## Always
 - Run every `hyperframes` command with tracking off:
   ```bash
@@ -60,7 +62,14 @@ TTS(pretrained="makham_paradee").tts(text, filename=sys.argv[2])
 PY
 ```
 
-Verify the WAV contains audible audio with `ffmpeg -i narration.wav -af volumedetect -f null -`. Link the WAV in the project folder so the user can play it. When adding it to a video, use the measured clip duration to time the narration track.
+Verify the WAV contains audible audio with `ffmpeg -i narration.wav -af volumedetect -f null -`. Link the WAV in the project folder so the user can play it. When adding it to a HyperFrames video, place the WAV under `assets/` and add it to the root composition with a unique ID. Set the start and duration to match the narration and keep it within the composition’s duration.
+
+```html
+<audio id="thai-voice-1" class="clip" src="assets/narration.wav"
+       data-start="0" data-duration="2.7" data-track-index="1"></audio>
+```
+
+After rendering, check the delivered MP4 with `ffprobe -v error -select_streams a -show_entries stream=codec_name out.mp4`. Listen at the intended start time to confirm the voice is audible and in sync. If it is missing, check the audio element’s ID, asset path, and timing, then render and verify again.
 
 ## Check before every render
 

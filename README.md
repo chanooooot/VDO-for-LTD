@@ -76,8 +76,6 @@ Needs Node.js. No Homebrew and no password needed. The installer also:
 
 - installs Node.js 22 if yours is older (HyperFrames needs it);
 - turns off usage tracking (`HYPERFRAMES_NO_TELEMETRY=1`, `DO_NOT_TRACK=1`);
-- removes Remotion skills from earlier versions of this bundle;
-
 - makes sure `python3` is 3.10+ (macOS ships 3.9): it uses a newer Python if you have one, or installs one (Homebrew if present, otherwise [pixi](https://pixi.sh) into `~/.pixi`), then points `python3` at it through `~/.local/bin`;
 - installs FFmpeg if missing (Homebrew `ffmpeg-full` if present, otherwise conda-forge FFmpeg through pixi, which has everything except video stabilisation);
 - adds the needed lines to `~/.zprofile` and `~/.zshrc`.
@@ -106,7 +104,7 @@ To install for other agents, set `VDO_AGENTS`, for example `VDO_AGENTS="codex cu
 
 ## Using it
 
-The bundle uses free local tools. If a feature asks for HyperFrames Pro or credits, the agent switches to a free local option or explains what it can finish for free.
+The bundle uses free local tools. For a reference style, it builds the look from local assets and free visuals. If a feature asks for HyperFrames Pro or credits, the agent switches to a free local option or explains what it can finish for free.
 
 For a free Thai voice sample on your Mac, ask: **“ช่วยทำเสียงพากย์ไทยอ่านว่า ‘สวัสดีค่ะ วันนี้เรามาดูดวงกัน’ แล้วส่งไฟล์ WAV ให้ฟัง”**. The agent sets up PyThaiTTS on first use, generates the MakHam Paradee voice locally and saves the WAV in your project. You can also ask it to add the voice to a video.
 

@@ -161,37 +161,8 @@ ffmpeg_skill() {
 }
 step "ffmpeg-skill" ffmpeg_skill
 
-# Remove skills this bundle no longer uses. The skills CLI leaves the shared ~/.agents copy
-# (Codex) and its lock entry behind, so delete those directly.
-remove_skill() {
-  local name="$1"
-  local claude="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/$name"
-  [ -e "$HOME/.agents/skills/$name" ] || [ -e "$claude" ] || [ -L "$claude" ] || return 0
-  npx -y skills remove "$name" -g -a "${AGENTS[@]}" -y >/dev/null 2>&1 || true
-  rm -rf "$HOME/.agents/skills/$name" "$claude"
-  local lock="$HOME/.agents/.skill-lock.json"
-  [ -f "$lock" ] && python3 - "$lock" "$name" <<'PY'
-import json, sys
-path, name = sys.argv[1], sys.argv[2]
-try:
-    data = json.load(open(path))
-except Exception:
-    sys.exit(0)
-skills = data.get("skills")
-if isinstance(skills, dict) and skills.pop(name, None) is not None:
-    json.dump(data, open(path, "w"), indent=2)
-PY
-  echo "    removed old skill: $name"
-}
-# Remotion was replaced by HyperFrames (no licence risk).
-for old in remotion-best-practices remotion-captions remotion-create remotion-docs remotion-elements \
-           remotion-interactivity remotion-license remotion-maps remotion-markup remotion-multimedia \
-           remotion-render remotion-saas remotion-studio remotion-upgrade remotion-local-render; do
-  remove_skill "$old"
-done
-
 # 2. HyperFrames core skills (HTML -> MP4, Apache-2.0)
-HF_SKILLS=(hyperframes hyperframes-cli hyperframes-registry reverse-any-video style-sampling)
+HF_SKILLS=(hyperframes hyperframes-cli hyperframes-registry reverse-any-video)
 step "hyperframes" npx -y skills add heygen-com/hyperframes --skill "${HF_SKILLS[@]}" -g -a "${AGENTS[@]}" -y
 npx -y hyperframes telemetry disable >/dev/null 2>&1 || true
 
@@ -199,7 +170,6 @@ npx -y hyperframes telemetry disable >/dev/null 2>&1 || true
 # Only the main ponytail skill: its audit/debt/gain/help/review extras are for code reviews,
 # not video, and would add their descriptions to every session.
 step "ponytail" npx -y skills add DietrichGebert/ponytail --skill ponytail -g -a "${AGENTS[@]}" -y
-for old in ponytail-audit ponytail-debt ponytail-gain ponytail-help ponytail-review; do remove_skill "$old"; done
 
 # 4. grill-me + grilling from Matt Pocock (grill-me calls grilling, so both are needed)
 step "grill-me" npx -y skills add mattpocock/skills --skill grill-me --skill grilling -g -a "${AGENTS[@]}" -y

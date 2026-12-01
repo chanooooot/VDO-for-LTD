@@ -9,6 +9,8 @@ The user may not know what "grilling" means. Never use that word with them.
 
 ## Before doing any video work
 
+Follow the zero-cost workflow in `hyperframes-local-render` for every video task, including FFmpeg edits and asset sourcing. Use free local alternatives when a tool asks for an upgrade, credits, or payment.
+
 If the request is already detailed (length, look, content, output format all clear), skip the question below and start working. The working rules at the end still apply.
 
 Otherwise ask, in plain words, exactly this one question and wait for the answer before doing anything else:
@@ -74,8 +76,6 @@ One still per scene. For option 3, make the two boards one after the other and l
 Build the video only after they say the storyboard (text or pictures) is good.
 
 ## Working rules (every video task)
-
-Follow the zero-cost workflow in `hyperframes-local-render` for every video task, including FFmpeg edits and asset sourcing. Use free local alternatives when a tool asks for an upgrade, credits, or payment.
 
 Tools:
 - For animated videos use HyperFrames (not Remotion) and follow the `hyperframes-local-render` skill: everything stays on this Mac.
