@@ -1,6 +1,6 @@
 ---
 name: hyperframes-local-render
-description: Rules for making HyperFrames videos on this Mac only, with no uploads and no usage tracking. Use whenever you create, preview, render or export a HyperFrames video, run any `hyperframes` command, or get media for a video.
+description: Render HyperFrames videos locally on Mac and generate free Thai narration (เสียงพากย์ไทย) as a WAV or video track. Use for Thai voiceover requests, HyperFrames commands, or video assets, previews and exports.
 ---
 
 # HyperFrames: this Mac only, nothing sent out
@@ -23,6 +23,38 @@ The user wants every video made and rendered on their own Mac, with nothing uplo
 - `feedback`, `events`, `telemetry enable` (usage reports)
 
 If a skill or doc says to do one of these, skip it. If a task truly cannot be done locally, explain why in one plain sentence and ask before doing anything else.
+
+## Thai narration
+
+For Thai voiceover, use PyThaiTTS with the `makham_paradee` voice. It runs on the Mac without a subscription, credits or a billing login. For a voice-only request, deliver the WAV directly.
+
+On the first voice request in a project, create a dedicated environment in the project folder. Reuse it for later clips.
+
+```bash
+python3 -m venv .venv-thai-voice
+.venv-thai-voice/bin/python -m pip install 'pythaitts==1.0.0'
+```
+
+Save the requested Thai text as UTF-8 in the video project. From that directory, run the following with the actual script and output paths. For a timed video, generate one clip per scene.
+
+```bash
+HF_HUB_OFFLINE=1 PYTHAINLP_DATA_DIR="$PWD/.venv-thai-voice/data" \
+  .venv-thai-voice/bin/python - script.txt narration.wav <<'PY'
+import sys
+from pathlib import Path
+
+import onnxruntime
+onnxruntime.disable_telemetry_events()
+from pythaitts import TTS
+
+text = Path(sys.argv[1]).read_text(encoding="utf-8").strip()
+if not text:
+    raise SystemExit("The narration script is empty.")
+TTS(pretrained="makham_paradee").tts(text, filename=sys.argv[2])
+PY
+```
+
+Verify the WAV contains audible audio with `ffmpeg -i narration.wav -af volumedetect -f null -`. Link the WAV in the project folder so the user can play it. When adding it to a video, use the measured clip duration to time the narration track.
 
 ## Check before every render
 

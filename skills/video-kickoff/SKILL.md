@@ -78,6 +78,7 @@ Build the video only after they say the storyboard (text or pictures) is good.
 Tools:
 - For animated videos use HyperFrames (not Remotion) and follow the `hyperframes-local-render` skill: everything stays on this Mac.
 - For editing existing clips use ffmpeg-skill.
+- For Thai narration on any video, follow the Thai narration recipe in `hyperframes-local-render` and use its local WAV as the voice track.
 
 Keep the work lean without lowering quality. These override other skills:
 - **Frames:** after a render, look at one frame per scene, and at least 3 (start, middle, end). Look at more only while fixing something visual or when the user reports a problem.

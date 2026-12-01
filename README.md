@@ -106,6 +106,8 @@ To install for other agents, set `VDO_AGENTS`, for example `VDO_AGENTS="codex cu
 
 ## Using it
 
+For a free Thai voice sample on your Mac, ask: **“ช่วยทำเสียงพากย์ไทยอ่านว่า ‘สวัสดีค่ะ วันนี้เรามาดูดวงกัน’ แล้วส่งไฟล์ WAV ให้ฟัง”**. The agent sets up PyThaiTTS on first use, generates the MakHam Paradee voice locally and saves the WAV in your project. You can also ask it to add the voice to a video.
+
 Just describe the video you want. The agent asks whether you'd like it to interview you about the details first. Pick "yes" if you're not sure exactly what you want.
 
 Before building a new video, it shows two storyboards (scene-by-scene plans). Pick A, B, or a mix like "B, but with A's music". You can also ask to see it as pictures first: one still per scene, made on your Mac. Then it builds the video.
